@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #fff8ef;
+    color: #403747;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+    color: #2b123a;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #d8b45a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-adr {
+    @apply mx-auto w-full max-w-[1220px] px-5 sm:px-7 lg:px-10;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold tracking-[0.01em] text-royal shadow-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-light focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-royal active:translate-y-0;
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 14px 32px -8px rgba(216, 180, 90, 0.62);
+  }
+
+  .btn-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-royal px-7 py-3.5 text-sm font-semibold tracking-[0.01em] text-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-royal-light hover:shadow-card-hover focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 active:translate-y-0;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/65 bg-white/[0.06] px-7 py-3.5 text-sm font-semibold tracking-[0.01em] text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 focus:outline-none focus:ring-2 focus:ring-gold;
+  }
+
+  .btn-outline-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-royal/30 bg-white px-7 py-3.5 text-sm font-semibold tracking-[0.01em] text-royal shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-royal hover:bg-royal hover:text-white focus:outline-none focus:ring-2 focus:ring-gold;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/55 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-royal shadow-sm;
+  }
+
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-light;
+  }
+
+  .gold-divider {
+    @apply h-[3px] w-16 rounded-full bg-gold-gradient;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-cream-border bg-white shadow-card transition-all duration-300;
+  }
+
+  .card-surface-hover {
+    @apply rounded-2xl border border-cream-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/65 hover:shadow-card-hover;
+  }
+}
+
+/* Refined Deep Purple (#2B123A) background with subtle luxury gold dot texture */
+.bg-royal-pattern {
+  background-color: #2b123a;
+  background-image:
+    radial-gradient(rgba(216, 180, 90, 0.13) 1px, transparent 1px),
+    linear-gradient(135deg, #240e32 0%, #2b123a 58%, #3c1952 100%);
+  background-size: 30px 30px, 100% 100%;
+}
+
+/* Subtle academic ornament lines */
+.bg-gold-lines {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgba(216, 180, 90, 0.5),
+    transparent
+  );
+}
+
+/* Reveal-on-scroll smooth transition */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
